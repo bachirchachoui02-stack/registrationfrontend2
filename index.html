@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Registration - DAW2 Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="medical-grid"></div>
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+
+    <div class="container">
+        
+        <div class="header">
+            <svg class="logo" width="40" height="40" viewBox="0 0 24 24">
+                <path fill="#4CAF50" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-6H5v-2h6V5h2v6h6v2h-6v6z"/>
+            </svg>
+            <h2>Event Registration</h2>
+        </div>
+
+        <form id="registrationForm" class="main-layout">
+            
+            <div class="column left-col">
+                <h3>Personal Information</h3>
+                
+                <div class="input-group">
+                    <input type="text" id="name" required>
+                    <label>Full Name</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" id="email" required>
+                    <label>Email</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="phone" required>
+                    <label>Phone</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="affiliation" required>
+                    <label>Affiliation</label>
+                </div>
+            </div>
+
+            <div class="column right-col">
+                <h3>Select Your Role</h3>
+                
+                <input type="hidden" id="selectedRole" value="">
+
+                <div class="role-grid">
+                    <div class="role-block" data-role="guest">Guest</div>
+                    <div class="role-block" data-role="participant">Participant</div>
+                    <div class="role-block" data-role="communicator">Communicator</div>
+                </div>
+
+                <div id="dynamicBox" class="details-box">
+                    <p class="placeholder-text">Please click a role above to see details.</p>
+
+                    <div id="guestContent" class="role-content">
+                        <div class="info-badge success">✔ No Payment Needed</div>
+                    </div>
+
+                    <div id="participantContent" class="role-content">
+                        <div class="input-group">
+                            <input type="text" id="university">
+                            <label>University</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="level">
+                            <label>Study Level</label>
+                        </div>
+
+                        <div class="pricing-box">
+                            <span class="price-tag">Price: 5000 DZD</span>
+                            <div class="payment-options">
+                                <label>Payment Method:</label>
+                                <select id="paymentParticipant">
+                                    <option value="onsite">On Site</option>
+                                    <option value="online">Online</option>
+                                </select>
+                            </div>
+
+                            <div id="onlineBlockParticipant" class="online-payment-info" style="display:none;">
+                                <h4>Edahabia Card Details</h4>
+                                <div class="input-group compact">
+                                    <input type="text" id="cardNumParticipant" placeholder="XXXX XXXX XXXX XXXX">
+                                    <label>Card Number</label>
+                                </div>
+                                <div class="input-group compact">
+                                    <input type="text" id="cardCvcParticipant" placeholder="XXX">
+                                    <label>Code (CVC)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="communicatorContent" class="role-content">
+                        <div class="input-group">
+                            <input type="text" id="topic">
+                            <label>Presentation Topic</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="institution">
+                            <label>Institution</label>
+                        </div>
+
+                        <div class="pricing-box">
+                            <span class="price-tag">Price: 8000 DZD</span>
+                            <div class="payment-options">
+                                <label>Payment Method:</label>
+                                <select id="paymentCommunicator">
+                                    <option value="onsite">On Site</option>
+                                    <option value="online">Online</option>
+                                </select>
+                            </div>
+
+                            <div id="onlineBlockCommunicator" class="online-payment-info" style="display:none;">
+                                <h4>Edahabia Card Details</h4>
+                                <div class="input-group compact">
+                                    <input type="text" id="cardNumCommunicator" placeholder="XXXX XXXX XXXX XXXX">
+                                    <label>Card Number</label>
+                                </div>
+                                <div class="input-group compact">
+                                    <input type="text" id="cardCvcCommunicator" placeholder="XXX">
+                                    <label>Code (CVC)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="form-footer">
+                <button type="submit" class="btn">Confirm Registration</button>
+                <p id="message"></p>
+            </div>
+
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
